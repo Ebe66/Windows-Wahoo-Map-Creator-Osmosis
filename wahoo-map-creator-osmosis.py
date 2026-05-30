@@ -42,9 +42,9 @@ workers = '4'
 
 # Keep (1) or delete (0) the country/region map folders after compression
 keep_folders = 0
-generate_elevation = True
+generate_elevation = False
 integrate_Wandrer = False
-integrate_SquadRats = True
+integrate_SquadRats = False
 integrate_Routes = True
 x_y_processing_mode = False
 Wanted_X = 131
@@ -276,7 +276,7 @@ land_polygons_file = os.path.join(
 geofabrik_json_file = os.path.join(CurDir, 'geofabrik.json')
 # Do not download the countries below because they are comprised of sub-regions. Downloading those sub-regions instead results in faster processing
 geofabrik_regions = ['africa', 'asia', 'australia-oceania', 'baden-wuerttemberg',
-                     'bayern', 'brazil', 'california', 'canada', 'england', 'europe', 'france',
+                     'bayern', 'brazil', 'california', 'canada', 'china', 'england', 'europe', 'france',
                      'germany', 'india', 'indonesia', 'italy', 'japan', 'netherlands',
                      'nordrhein-westfalen', 'north-america', 'poland', 'russia', 'south-america', 'spain', 'united-kingdom' , 'us']
 
@@ -321,6 +321,7 @@ objects_to_keep_with_name = 'access=private \
     oneway=yes \
     place=isolated_dwelling =islet =square =city =country =hamlet =island =locality =neighbourhood =suburb =town =village \
     railway=abandoned =bus_guideway =crossing =disused =funicular =halt =level_crossing =light_rail =miniature =monorail =narrow_gauge =platform =preserved =rail =spur =station =stop =subway =turntable =tram \
+    ref= \
     religion= \
     route=ferry \
     shelter_type=picnic_shelter \
@@ -778,7 +779,7 @@ for key, val in border_countries.items():
         #cmd.append('--verbose')
         cmd.append('--keep='+objects_to_keep_with_name)
         cmd.append('--keep-tags=all type= name= layer= ele= ' +
-                   objects_to_keep_with_name)
+            objects_to_keep_with_name)
         #cmd.append('--drop-relations')
         cmd.append('-o='+outFileo5mFiltered)
         # print(cmd)
@@ -1091,8 +1092,8 @@ for tile in country:
                 f'bbox={tile["bottom"]:.6f},{tile["left"]:.6f},{tile["top"]:.6f},{tile["right"]:.6f}')
             #cmd.append('zoom-interval-conf=10,0,17')
             cmd.append('zoom-interval-conf=12,0,17')
-            #cmd.append('zoom-interval-conf=5,0,6,8,7,9,11,10,12,15,13,17') # Openandromaps setting
             cmd.append('threads='+threads)
+            cmd.append('tag-values=true')
             cmd.append('skip-invalid-relations=true')
             #cmd.append('type=hd')
             cmd.append('tag-conf-file=' +

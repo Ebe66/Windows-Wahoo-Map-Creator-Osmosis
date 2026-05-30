@@ -17,6 +17,7 @@ python wmc-e.py belarus
 python wmc-e.py belgium
 python wmc-e.py berkshire
 python wmc-e.py berlin
+python wmc-e.py bermuda
 python wmc-e.py bosnia-herzegovina
 python wmc-e.py bourgogne
 python wmc-e.py brandenburg
@@ -57,6 +58,7 @@ python wmc-e.py england
 python wmc-e.py essex
 python wmc-e.py estonia
 python wmc-e.py extremadura
+python wmc-e.py falklands
 python wmc-e.py faroe-islands
 python wmc-e.py finland
 python wmc-e.py flevoland

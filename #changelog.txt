@@ -1,6 +1,27 @@
 Get pregenerated maps and routing files here:
 http://wahoomaps.higli.de/
 
+For the foreseeable future I will only update maps and routing on the link above of Europe including Russia and China
+Why? 
+Generating these maps for the whole world takes a lot of time which is fine but looking at the #I_downloaded_this file 
+no or hardly any maps other than Europe and China are ever downloaded, so why should I still create them?? If I can, I will generate maps on request.
+If you have a map request join the Telegram group here: https://t.me/+Mor244hPZw85YTVk and post your request.
+
+2-7-25
+New map release
+This time just maps for Europe (including Russia) and China. Routing to follow in a few days.
+
+Why? 
+Generating these maps for the whole world takes a lot of time which is fine but looking at the #I_downloaded_this file 
+no or hardly any maps other than Europe and China are downloaded, so why should I still create them?? If I can, I will generate maps on request.
+
+4-2025
+New map release
+
+Dec 24/Jan 25
+Included the name= key for all included objects on the map.
+Again it means a significant size increase. ATM the only theme, I know of, supporting any of the street names is the vtm-elemnt-test theme.  
+
 04-dec-24
 Added new map files for the whole of Europe. More to follow in the coming days.
 What is new/different:

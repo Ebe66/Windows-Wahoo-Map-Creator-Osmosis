@@ -507,10 +507,10 @@
 		<osm-tag key="wandrer" value="traveled" zoom-appear="13"/>
 		<osm-tag key="wandrer" value="achievementboundary" zoom-appear="8"/>
 		<osm-tag key="squadrats" value="complete" zoom-appear="10"/>
-		<osm-tag key="name" value="squadrats" zoom-appear="10"/>
-		<osm-tag key="name" value="squadratinhos" zoom-appear="10"/>
-		<osm-tag key="name" value="ubersquadrat" zoom-appear="10"/>
-		<osm-tag key="name" value="ubersquadratinho" zoom-appear="10"/>
+		<osm-tag key="squadrats_type" value="squadrats" zoom-appear="10"/>
+		<osm-tag key="squadrats_type" value="squadratinhos" zoom-appear="10"/>
+		<osm-tag key="squadrats_type" value="ubersquadrat" zoom-appear="10"/>
+		<osm-tag key="squadrats_type" value="ubersquadratinho" zoom-appear="10"/>
 	</ways>
 	<!-- OTHER TAGS -->
 	<ways>
@@ -539,6 +539,8 @@
 		<osm-tag key="bridge" value="yes" renderable="false"/>
 		<osm-tag key="foot" value="ft_yes" equivalent-values="yes,public,allowed" renderable="false"/>
 		<osm-tag key="foot" value="ft_designated" equivalent-values="designated,official" renderable="false"/>
+		<osm-tag key="name" renderable="false" value="%s" />
+		<osm-tag key="ref" renderable="false" value="%s" />
 		<osm-tag key="surface" value="bic_paved" equivalent-values="paved,asphalt,concrete" renderable="false"/>
 		<osm-tag key="surface" value="bic_unpaved" equivalent-values="raw,gravel,rock,pebblestone,ground,dirt,earth,mud" renderable="false"/>
 		<osm-tag key="tracktype" value="grade1" renderable="false"/>

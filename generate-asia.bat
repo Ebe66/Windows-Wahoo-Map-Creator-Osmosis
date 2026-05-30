@@ -26,12 +26,10 @@ python wahoo-map-creator-osmosis.py hokkaido
 python wahoo-map-creator-osmosis.py hong-kong
 python wahoo-map-creator-osmosis.py hubei
 python wahoo-map-creator-osmosis.py hunan
-python wahoo-map-creator-osmosis.py indonesia
 python wahoo-map-creator-osmosis.py inner-mongolia
 python wahoo-map-creator-osmosis.py iran
 python wahoo-map-creator-osmosis.py iraq
 python wahoo-map-creator-osmosis.py israel-and-palestine
-python wahoo-map-creator-osmosis.py japan
 python wahoo-map-creator-osmosis.py java
 python wahoo-map-creator-osmosis.py jiangsu
 python wahoo-map-creator-osmosis.py jiangxi

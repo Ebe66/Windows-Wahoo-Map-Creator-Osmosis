@@ -26,12 +26,10 @@ python wmc-e.py hokkaido
 python wmc-e.py hong-kong
 python wmc-e.py hubei
 python wmc-e.py hunan
-python wmc-e.py indonesia
 python wmc-e.py inner-mongolia
 python wmc-e.py iran
 python wmc-e.py iraq
 python wmc-e.py israel-and-palestine
-python wmc-e.py japan
 python wmc-e.py java
 python wmc-e.py jiangsu
 python wmc-e.py jiangxi
@@ -62,6 +60,7 @@ python wmc-e.py pakistan
 python wmc-e.py papua
 python wmc-e.py philippines
 python wmc-e.py qinghai
+python wmc-e.py sea
 python wmc-e.py shaanxi
 python wmc-e.py shandong
 python wmc-e.py shanghai

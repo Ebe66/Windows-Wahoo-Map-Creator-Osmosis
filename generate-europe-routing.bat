@@ -17,6 +17,7 @@ python wahoo-map-creator-osmosis-route.py belarus
 python wahoo-map-creator-osmosis-route.py belgium
 python wahoo-map-creator-osmosis-route.py berkshire
 python wahoo-map-creator-osmosis-route.py berlin
+python wahoo-map-creator-osmosis-route.py bermuda
 python wahoo-map-creator-osmosis-route.py bosnia-herzegovina
 python wahoo-map-creator-osmosis-route.py bourgogne
 python wahoo-map-creator-osmosis-route.py brandenburg
@@ -57,6 +58,7 @@ python wahoo-map-creator-osmosis-route.py england
 python wahoo-map-creator-osmosis-route.py essex
 python wahoo-map-creator-osmosis-route.py estonia
 python wahoo-map-creator-osmosis-route.py extremadura
+python wahoo-map-creator-osmosis-route.py falklands
 python wahoo-map-creator-osmosis-route.py faroe-islands
 python wahoo-map-creator-osmosis-route.py finland
 python wahoo-map-creator-osmosis-route.py flevoland

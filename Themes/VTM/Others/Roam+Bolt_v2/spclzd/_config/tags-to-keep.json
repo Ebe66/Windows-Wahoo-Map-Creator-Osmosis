@@ -2,6 +2,7 @@
     "TAGS_TO_KEEP_UNIVERSAL": {
         "access": "",
         "area": "yes",
+		"shelter": "yes",
         "bicycle": "",
         "bridge": "",
         "foot": [
@@ -21,6 +22,7 @@
 			"water_point",
 			"school",
 			"university",
+			"college",
 			"kindergarten",
 			"social_facility",
 			"courthouse",
@@ -78,13 +80,20 @@
             "wood",
 			"heath",
 			"scrub",
+			"shrubbery",
 			"tree_row",
 			"tree",
 			"scree",
 			"bare_rock",
 			"glacier",
-			"fell"
+			"fell",
+			"spring"
         ],
+		"barrier": [
+			"hedge",
+			"wall",
+			"fence"
+		],	
         "landuse": [
             "forest",
             "commercial",
@@ -96,9 +105,15 @@
 			"cemetery",
 			"allotments",
 			"plant_nursery",
+			"orchard",
 			"meadow",
 			"farmland",
-			"quarry"
+			"quarry",
+			"construction",
+			"greenfield",
+			"brownfield",
+			"military",
+			"recreation_ground"
         ],
         "leisure": [
             "park",
@@ -133,7 +148,11 @@
             "stream",
 			"ditch"
         ],
-        "wood": "deciduous",
+		"power": [
+			"generator",
+			"plant"
+		],
+		"wood": "deciduous",
         "tourism": "alpine_hut"
     },
     "NAME_TAGS_TO_KEEP_UNIVERSAL": {

@@ -26,12 +26,10 @@ python wahoo-map-creator-osmosis-route.py hokkaido
 python wahoo-map-creator-osmosis-route.py hong-kong
 python wahoo-map-creator-osmosis-route.py hubei
 python wahoo-map-creator-osmosis-route.py hunan
-python wahoo-map-creator-osmosis-route.py indonesia
 python wahoo-map-creator-osmosis-route.py inner-mongolia
 python wahoo-map-creator-osmosis-route.py iran
 python wahoo-map-creator-osmosis-route.py iraq
 python wahoo-map-creator-osmosis-route.py israel-and-palestine
-python wahoo-map-creator-osmosis-route.py japan
 python wahoo-map-creator-osmosis-route.py java
 python wahoo-map-creator-osmosis-route.py jiangsu
 python wahoo-map-creator-osmosis-route.py jiangxi
@@ -62,6 +60,7 @@ python wahoo-map-creator-osmosis-route.py pakistan
 python wahoo-map-creator-osmosis-route.py papua
 python wahoo-map-creator-osmosis-route.py philippines
 python wahoo-map-creator-osmosis-route.py qinghai
+python wahoo-map-creator-osmosis-route.py sea
 python wahoo-map-creator-osmosis-route.py shaanxi
 python wahoo-map-creator-osmosis-route.py shandong
 python wahoo-map-creator-osmosis-route.py shanghai
