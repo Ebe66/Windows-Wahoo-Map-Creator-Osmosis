@@ -275,14 +275,14 @@ land_polygons_file = os.path.join(
     CurDir, 'land-polygons-split-4326', 'land_polygons.shp')
 geofabrik_json_file = os.path.join(CurDir, 'geofabrik.json')
 # Do not download the countries below because they are comprised of sub-regions. Downloading those sub-regions instead results in faster processing
-geofabrik_regions = ['africa', 'asia', 'australia-oceania', 'baden-wuerttemberg',
-                     'bayern', 'brazil', 'california', 'canada', 'england', 'europe', 'france',
+geofabrik_regions = ['africa', 'asia', 'australia', 'australia-oceania', 'baden-wuerttemberg',
+                     'bayern', 'brazil', 'british-columbia', 'california', 'canada', 'china', 'czech-republic', 'england', 'europe', 'france',
                      'germany', 'india', 'indonesia', 'italy', 'japan', 'netherlands',
-                     'nordrhein-westfalen', 'north-america', 'poland', 'russia', 'south-america', 'spain', 'united-kingdom' , 'us']
+                     'nordrhein-westfalen', 'north-america', 'norway','nunavut', 'poland', 'russia', 'south-america', 'spain', 'united-kingdom' , 'us']
 
 # List of regions to block. these regions are "collections" of other countries/regions/states
-block_download = ['africa', 'alps', 'asia', 'australia-oceania', 'britain-and-ireland', 'canada', 'dach', 'europe', 'great-britain' , 'norcal' ,'north-america',
-                  'russia','socal', 'south-africa-and-lesotho', 'south-america', 'us', 'us-midwest', 'us-northeast', 'us-pacific', 'us-south', 'us-west']
+block_download = ['africa', 'alps', 'asia', 'australia', 'australia-oceania', 'britain-and-ireland', 'british-columbia', 'canada', 'china', 'dach', 'europe', 'great-britain' , 'india', 'indonesia', 'japan', 'norcal' ,'north-america',
+                  'norway','nunavut', 'russia','socal', 'south-africa-and-lesotho', 'south-america', 'us', 'us-midwest', 'us-northeast', 'us-pacific', 'us-south', 'us-west']
 
 url = ''
 Map_File_Deleted = 0

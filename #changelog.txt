@@ -1,18 +1,27 @@
 Get pregenerated maps and routing files here:
 http://wahoomaps.higli.de/
 
-For the foreseeable future I will only update maps and routing on the link above of Europe including Russia and China
-Why? 
-Generating these maps for the whole world takes a lot of time which is fine but looking at the #I_downloaded_this file 
-no or hardly any maps other than Europe and China are ever downloaded, so why should I still create them?? If I can, I will generate maps on request.
-If you have a map request join the Telegram group here: https://t.me/+Mor244hPZw85YTVk and post your request.
+If you have a, map, request join the Telegram group here: https://t.me/+Mor244hPZw85YTVk and post your request.
+
+29-6-2026
+Changed the folder structure a bit which makes it a little less time consuming for me to generate new maps.
+The idea is to just generate maps without contour lines from now on. Maps with contour lines on request and maybe every x time.
+Also changed, when a country is made up of regions (on Geofabrik) I will upload just the regions. So you will no longer find a file Germany.zip,
+just the folder Germany with the region maps inside.
+Missing are maps for Antarctica and Greenland which take forever to generate.
+
+04-2026
+Almost full new release of all maps and routing. From memory excluding Antarctica and Greenland which take forever to create.
+Also a bit newer set of maps of Europe in the no-contour lines folder that do not contain contour (elevation) lines. As they, depending on the region, can make the map files significantly
+larger and can no longer be displayed on the v3 and Ace devices that are on the new firmware. New being after summer/fall 2025.
+Probably all maps from now on will NOT contain contour lines. If you absolutely need a map with contour lines, let me know in the Telegram group above and I might create it.
 
 2-7-25
 New map release
 This time just maps for Europe (including Russia) and China. Routing to follow in a few days.
 
-Why? 
-Generating these maps for the whole world takes a lot of time which is fine but looking at the #I_downloaded_this file 
+Why?
+Generating these maps for the whole world takes a lot of time which is fine but looking at the #I_downloaded_this file
 no or hardly any maps other than Europe and China are downloaded, so why should I still create them?? If I can, I will generate maps on request.
 
 4-2025
@@ -20,7 +29,7 @@ New map release
 
 Dec 24/Jan 25
 Included the name= key for all included objects on the map.
-Again it means a significant size increase. ATM the only theme, I know of, supporting any of the street names is the vtm-elemnt-test theme.  
+Again it means a significant size increase. ATM the only theme, I know of, supporting any of the street names is the vtm-elemnt-test theme.
 
 04-dec-24
 Added new map files for the whole of Europe. More to follow in the coming days.
@@ -39,16 +48,16 @@ Changed the drawing order of ways in my theme files. Draw highways/streets over 
 Which looks way better.
 Thanks to Treee111 (https://github.com/treee111) and the person who figured this out Dengste (https://github.com/dengste)
 
-1-Sept-2024 
+1-Sept-2024
 Added new routing files on the OneDrive (link at the top)
 
 24-Aug-2024 v1.0.0
 Well there have been a lot of changes before this point but as there has never been a changelog before lets call it v1.0.0 ;-)
 Did a new run of all maps excluding Antarctica atm because it will not run correctly.
-New is that for Europe the elevation data used for the creation of the contour lines is using Sonny's Lidarr data which as far as I know is the most accurate out there. 
+New is that for Europe the elevation data used for the creation of the contour lines is using Sonny's Lidarr data which as far as I know is the most accurate out there.
 If somebody knows better please let me know! By posting in the telegram group: https://t.me/+Mor244hPZw85YTVk
 The elevation for the rest of the world is made from the same data as Wahoo uses for the elevation profile in the routing tiles.
-Wahoo uses Valhalla which uses this data https://registry.opendata.aws/terrain-tiles/ 
+Wahoo uses Valhalla which uses this data https://registry.opendata.aws/terrain-tiles/
 Haven't got a clue as to how complete or accurate it is, but it seemed a good choise seeing that this is the the same data Wahoo uses.
 The only exception to this is about 50-100 tiles of north america which will not render with this data. Here I used view3 from:
 https://viewfinderpanoramas.org/dem3.html
@@ -57,8 +66,8 @@ Also new is the highlighting of bicycle and mtb routes on the map!
 Sounds so simple in a single line but it took a lot of time to get there!
 At the moment this is only working with my VTM-Bold and Roam 2 theme in the sample themes folder.
 Routes will show up in pink. Sorry, if you don't like the colour just change it in the theme ;-)
-I can't even use it myself because I'm still on the b/w bolt 1 but at the least I see it as a way to show a prefered route to use as the 
+I can't even use it myself because I'm still on the b/w bolt 1 but at the least I see it as a way to show a prefered route to use as the
 routes are normally safer/more touristic/quiter etc etc. Use it, don't use it, like it not, let me know in the telegram group above!
- 
-Request: If you do like my work (the pre-maps and or theme's) please, pretty pleasy let the world know! 
-The more comments or other evidence of them being used I get the more motivation I have to keep doing this!!!   
+
+Request: If you do like my work (the pre-maps and or theme's) please, pretty pleasy let the world know!
+The more comments or other evidence of them being used I get the more motivation I have to keep doing this!!!

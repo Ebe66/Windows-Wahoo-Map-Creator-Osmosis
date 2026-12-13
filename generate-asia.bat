@@ -60,6 +60,7 @@ python wahoo-map-creator-osmosis.py pakistan
 python wahoo-map-creator-osmosis.py papua
 python wahoo-map-creator-osmosis.py philippines
 python wahoo-map-creator-osmosis.py qinghai
+python wahoo-map-creator-osmosis.py sea
 python wahoo-map-creator-osmosis.py shaanxi
 python wahoo-map-creator-osmosis.py shandong
 python wahoo-map-creator-osmosis.py shanghai

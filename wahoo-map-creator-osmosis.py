@@ -15,6 +15,7 @@ import shutil
 import math
 import geojson
 import requests
+import osmium
 
 from shapely.geometry import Polygon, shape
 # from osgeo import ogr, osr, gdal
@@ -49,9 +50,78 @@ integrate_Routes = True
 x_y_processing_mode = False
 Wanted_X = 131
 Wanted_Y = 84
-Process_Routing = False
+Process_Routing = True
+REL_TYPES = ["bicycle", "mtb"]
 
 # End of Configurable Parameters
+
+id_counter = 22000000000
+
+class RelationsHandler(osmium.SimpleHandler):
+    def __init__(self, all_ways):
+        osmium.SimpleHandler.__init__(self)
+        self.all_ways = all_ways
+
+    def relation(self, r):
+        if r.tags.get("type") == "route" and r.tags.get("route") in REL_TYPES:
+            relation = {
+                "route": "",
+                "type": "",
+            }
+
+            relation["route"] = r.tags.get("route")
+            relation["type"] = r.tags.get("type")
+
+            for m in r.members:
+                if m.type == "w":
+                    if m.ref not in self.all_ways:
+                        self.all_ways[m.ref] = []
+                    self.all_ways[m.ref].append(relation)
+
+class WayHandler(osmium.SimpleHandler):
+    def __init__(self, all_ways, way_writer):
+        global id_counter
+        osmium.SimpleHandler.__init__(self)
+        self.all_ways = all_ways
+        self.way_writer = way_writer
+        self.way_id = id_counter
+
+    def way(self, w):
+        global id_counter
+
+        #print (f'{w}')
+        if w.id in self.all_ways:
+            rel_count = len(self.all_ways[w.id])
+
+            for i in range(0, rel_count):
+                relation = self.all_ways[w.id][i]
+
+                if (
+                    (rel_count == 2 and i == 1)
+                    or
+                    (rel_count > 2 and (relation["route"] == "bicycle" or relation["route"] == "mtb"))
+                    ):
+                    way_nodes = []
+
+                    #print (f'{w.nodes}')
+                    for node in w.nodes:
+                        way_nodes.append(node)
+
+                    new_nodes = []
+
+                    for i in range(len(way_nodes)-1, -1, -1):
+                        new_nodes.append(way_nodes[i])
+                    way = w.replace(id=self.way_id, nodes=new_nodes, tags=relation)
+                else:
+                    way = w.replace(id=self.way_id, tags=relation)
+
+                self.way_writer.add_way(way)
+                self.way_id = self.way_id + 1
+                id_counter = self.way_id
+
+    #def node(self, n):
+    #    #print (f'{n}')
+    #    self.way_writer.add_node(n)
 
 # Valhalla (routing) vars and functions
 valhalla_tiles = [{'level': 2, 'size': 0.25}]
@@ -178,6 +248,7 @@ def find_needed_countries(bbox_tiles_l, wanted_map_l, xy_mode=False):
     - name of desired region as used in Geofabrik json file
     - are we processing a single tile? """
     output = []
+    base_path = ""
 
     with open('geofabrik.json', encoding='utf8') as file_gf:
         geofabrik_json_data = geojson.load(file_gf)
@@ -224,6 +295,12 @@ def find_needed_countries(bbox_tiles_l, wanted_map_l, xy_mode=False):
                 if regionname == wanted_map_l:
                     # Check if it is part of the tile we are processing
                     if rshape.intersects(poly):  # if so
+                        base_path = os.path.dirname(rurl)
+                        # print (f'Start base_path: {base_path}')
+                        base_path = base_path.removeprefix("https://download.geofabrik.de/")
+                        if base_path == "https://download.geofabrik.de": # No trailing (back)slash?
+                            base_path = ''
+                        # print (f'Ending base_path: {base_path}')
                         if regionname not in must_download_maps and regionname not in geofabrik_regions:
                             must_download_maps.append(regionname)
                             must_download_urls.append(rurl)
@@ -261,7 +338,7 @@ def find_needed_countries(bbox_tiles_l, wanted_map_l, xy_mode=False):
             must_download_maps = [sub.replace(
                 '/', '_') for sub in must_download_maps]
             output.append({'x': tile_l['x'], 'y': tile_l['y'], 'left': tile_l['tile_left'], 'top': tile_l['tile_top'],
-                          'right': tile_l['tile_right'], 'bottom': tile_l['tile_bottom'], 'countries': must_download_maps, 'urls': must_download_urls})
+                          'right': tile_l['tile_right'], 'bottom': tile_l['tile_bottom'], 'countries': must_download_maps, 'urls': must_download_urls, 'base_path': base_path})
         # print (f'\nmust_download: {must_download_maps}')
         # print (f'must_download: {must_download_urls}')
     return output
@@ -275,14 +352,14 @@ land_polygons_file = os.path.join(
     CurDir, 'land-polygons-split-4326', 'land_polygons.shp')
 geofabrik_json_file = os.path.join(CurDir, 'geofabrik.json')
 # Do not download the countries below because they are comprised of sub-regions. Downloading those sub-regions instead results in faster processing
-geofabrik_regions = ['africa', 'asia', 'australia-oceania', 'baden-wuerttemberg',
-                     'bayern', 'brazil', 'california', 'canada', 'china', 'england', 'europe', 'france',
+geofabrik_regions = ['africa', 'asia', 'australia', 'australia-oceania', 'baden-wuerttemberg',
+                     'bayern', 'brazil', 'british-columbia', 'california', 'canada', 'china', 'czech-republic', 'england', 'europe', 'france',
                      'germany', 'india', 'indonesia', 'italy', 'japan', 'netherlands',
-                     'nordrhein-westfalen', 'north-america', 'poland', 'russia', 'south-america', 'spain', 'united-kingdom' , 'us']
+                     'nordrhein-westfalen', 'north-america', 'norway','nunavut', 'poland', 'russia', 'south-america', 'spain', 'united-kingdom' , 'us']
 
 # List of regions to block. these regions are "collections" of other countries/regions/states
-block_download = ['africa', 'alps', 'asia', 'australia-oceania', 'britain-and-ireland', 'canada', 'china', 'dach', 'europe', 'great-britain', 'india', 'indonesia', 'japan', 'norcal' ,'north-america',
-                  'russia','socal', 'south-africa-and-lesotho', 'south-america', 'us', 'us-midwest', 'us-northeast', 'us-pacific', 'us-south', 'us-west']
+block_download = ['africa', 'alps', 'asia', 'australia', 'australia-oceania', 'britain-and-ireland', 'british-columbia', 'canada', 'china', 'dach', 'europe', 'great-britain', 'india', 'indonesia', 'japan', 'norcal' ,'north-america',
+                  'norway','nunavut', 'russia','socal', 'south-africa-and-lesotho', 'south-america', 'us', 'us-midwest', 'us-northeast', 'us-pacific', 'us-south', 'us-west']
 
 url = ''
 Map_File_Deleted = 0
@@ -858,6 +935,30 @@ for tile in country:
                 of.close()
     TileCount += 1
 
+# Extract bike routes from source maps
+print('\n\n# Extracting bike routes from country osm.pbf files')
+for key, val in border_countries.items():
+    #print(key, val)
+    all_ways = {}
+
+    outFileo5m = os.path.join(OUT_PATH, f'routes-{key}.osm.pbf')
+
+    if not os.path.isfile(outFileo5m) or Force_Processing == 1:
+        print(f'\n\n# Extracting routes from map of {key}')
+
+        print("Parsing relations...")
+        rel_parser = RelationsHandler(all_ways)
+        rel_parser.apply_file(val['map_file'], locations=True)
+        #rel_parser.apply_file(os.path.join(OUT_PATH, f'outFileFiltered-{key}.o5m'), locations=True)
+        print("...done, found ways: %d" % len(all_ways))
+        print("Extracting relation ways...")
+
+        way_writer = osmium.SimpleWriter(outFileo5m)
+        way_parser = WayHandler(all_ways, way_writer)
+        way_parser.apply_file(val['map_file'], locations=True)
+        #way_parser.apply_file(os.path.join(OUT_PATH, f'outFileFiltered-{key}.o5m'), locations=True)
+        way_writer.close()
+
 if generate_elevation == 1:
     print('\n\n# Generate elevation data PBF')
     TileCount = 1
@@ -1219,18 +1320,28 @@ if os.path.isdir(IN_R_PATH) and Process_Routing is True:
             except OSError as e:
                 print('Error, could not delete routing tile ' + f'{outRFile}')
 
+# Get the destination folder name for the map files. Like Europe\Netherlands when processing files for (Europe\Netherlands) Zuid-Holland
+base_path = ''
+for tile in country:
+    # print (f'{tile}' + '\n')
+    if tile["base_path"] != '':
+        base_path = tile["base_path"]
 
-cmd = ['7za', 'a', '-tzip', wanted_map,
+print(OUT_PATH,base_path)
+
+cmd = ['7za', 'a', '-tzip', os.path.join(f'Device',f'{base_path}',f'{wanted_map}'),
        os.path.join(f'{OUT_PATH}', f'{wanted_map}', '*')]
 subprocess.run(cmd, check=True, cwd=OUT_PATH)
 
-cmd = ['7za', 'a', '-tzip', wanted_map + '-maps.zip',
+#cmd = ['7za', 'a', '-tzip', wanted_map + '-maps.zip',
+cmd = ['7za', 'a', '-tzip', os.path.join(f'Cruiser',f'{base_path}',f'{wanted_map}' + '-maps'),
        os.path.join(f'{OUT_PATH}', f'{wanted_map}-maps', '*')]
 subprocess.run(cmd, check=True, cwd=OUT_PATH)
 
 # Compress routing tiles
 if rtile:
-    cmd = ['7za', 'a', '-tzip', wanted_map+'-routing',
+    #cmd = ['7za', 'a', '-tzip', wanted_map+'-routing',
+    cmd = ['7za', 'a', '-tzip', os.path.join(f'Routing',f'{base_path}',f'{wanted_map}' + '-routing'),
            os.path.join(f'{OUT_PATH}', f'{wanted_map}-routing', '*')]
     subprocess.run(cmd, check=True, cwd=OUT_PATH)
 

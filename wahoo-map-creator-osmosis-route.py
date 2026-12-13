@@ -186,14 +186,14 @@ OUT_PATH = os.path.join(CurDir, 'Output')
 land_polygons_file = os.path.join(
     CurDir, 'land-polygons-split-4326', 'land_polygons.shp')
 geofabrik_json_file = os.path.join(CurDir, 'geofabrik.json')
-geofabrik_regions = ['africa', 'antarctica', 'asia', 'australia-oceania', 'baden-wuerttemberg', 
-                     'bayern', 'brazil', 'california', 'canada', 'europe', 'france',
-                     'germany', 'india', 'indonesia', 'italy', 'japan', 'netherlands', 
-                     'nordrhein-westfalen', 'north-america', 'poland', 'russia', 'south-america', 'spain', 'united-kingdom' , 'us']
+geofabrik_regions = ['africa', 'asia', 'australia', 'australia-oceania', 'baden-wuerttemberg',
+                     'bayern', 'brazil', 'british-columbia', 'california', 'canada', 'china', 'czech-republic', 'england', 'europe', 'france',
+                     'germany', 'india', 'indonesia', 'italy', 'japan', 'netherlands',
+                     'nordrhein-westfalen', 'north-america', 'norway','nunavut', 'poland', 'russia', 'south-america', 'spain', 'united-kingdom' , 'us']
 
 # List of regions to block. these regions are "collections" of other countries/regions/states
-block_download = ['africa', 'alps', 'asia', 'australia-oceania', 'britain-and-ireland', 'canada', 'dach', 'europe', 'great-britain' , 'norcal' ,'north-america',
-                  'socal', 'south-africa-and-lesotho', 'south-america', 'us', 'us-midwest', 'us-northeast', 'us-pacific', 'us-south', 'us-west']
+block_download = ['africa', 'alps', 'asia', 'australia', 'australia-oceania', 'britain-and-ireland', 'british-columbia', 'canada', 'china', 'dach', 'europe', 'great-britain', 'india', 'indonesia', 'japan', 'norcal' ,'north-america',
+                  'norway','nunavut', 'russia','socal', 'south-africa-and-lesotho', 'south-america', 'us', 'us-midwest', 'us-northeast', 'us-pacific', 'us-south', 'us-west']
 
 
 url = ''
@@ -206,7 +206,7 @@ if len(sys.argv) != 2:
 wanted_map = sys.argv[1]
 # replace spaces in wanted_map with geofabrik minuses
 wanted_map = wanted_map.replace(" ", "-")
-wanted_map = wanted_map.replace("_", "/") 
+wanted_map = wanted_map.replace("_", "/")
 wanted_map = wanted_map.lower()
 
 # is geofabrik json file present and not older then Max_Days_Old?
@@ -460,7 +460,7 @@ if rtile:
     cmd = ['7za', 'a', '-tzip', wanted_map+f'-routing',
            os.path.join(f'{OUT_PATH}', f'{wanted_map}-routing', f'*')]
     subprocess.run(cmd, check=True, cwd=OUT_PATH)
-    
+
 if rtile:
     try:
         shutil.rmtree(os.path.join(f'{OUT_PATH}', f'{wanted_map}-routing'))
